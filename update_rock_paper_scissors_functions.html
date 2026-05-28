@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>rock paper scissors functions</title>
+    </head>
+    <body>
+        <button onclick="
+          // Call the Generation of random number:
+          console.log(pickComputerMove());
+
+          //Display result
+          playGame('rock');
+          ">Rock
+        </button>
+
+        <button onclick="
+          //Call the Generation of random number
+          console.log(pickComputerMove());
+          //Call the result function
+          playGame('paper');
+          ">Paper
+        </button>
+
+        <button onclick="
+            //Call the random number generation
+            console.log (pickComputerMove());
+
+            //call the result Display
+            playGame('scissors');
+            ">
+            Scissors
+        </button>
+
+        <button onclick="
+            score.wins = 0;
+            score.losses = 0;
+            score.ties = 0;            
+            ">
+            Reset Score
+        </button>
+
+        <script>
+            //create an object called score
+            const score = {
+                wins: 0,
+                losses: 0,
+                ties: 0
+            }
+            console.log(score);
+           let computerMove = '';//global variable
+            let result = '';
+            function pickComputerMove(){
+                //let computerMove = '';//local variable
+                const randomMath = Math.random();
+                if (randomMath >= 0 && randomMath < 1/3){
+                    computerMove = 'rock';
+                }else if(randomMath >= 1/3 && randomMath < 2/3){
+                    computerMove = 'paper';
+                }else if(randomMath >= 2/3 && randomMath < 1){
+                    computerMove = 'scissors';
+                }
+                return computerMove;
+            }
+
+            function playGame(playerMove){
+                if(playerMove === 'rock'){
+                    if(computerMove === 'rock'){
+                      result = 'Tie';
+                    }else if(computerMove === 'paper'){
+                      result = 'You win';
+                    }else if(computerMove === 'scissors'){
+                      result = 'You lose';
+                    }
+
+
+                }else if(playerMove === 'paper'){
+                   if(computerMove === 'rock'){
+                      result = 'You win';
+                  }else if(computerMove === 'paper'){
+                      result = 'Tie';
+                  }else if(computerMove === 'scissors'){
+                    result = 'You lose'
+                  }
+
+                  
+                }else if(playerMove === 'scissors'){
+                  if(computerMove === 'rock'){
+                     result = 'You lose';
+                  }else if(computerMove === 'paper'){
+                     result = 'You win';
+                  }else if(computerMove === 'scissors'){
+                     result = 'Tie';
+                  }
+                }
+
+                //update a score
+                if (result === 'You win'){
+                    score.wins += 1;
+                }else if(result === 'You lose'){
+                    score.losses += 1;
+                }else if(result === 'Tie'){
+                    score.ties +=1;
+                }
+
+                //Display the result in a popup
+                alert(`you picked ${playerMove}. computer picked ${computerMove}. ${result}.
+                Wins: ${score.wins}, Losses: ${score.losses}, Ties: ${score.ties}`);
+            }
+            
+        </script>
+    </body>
+</html>
